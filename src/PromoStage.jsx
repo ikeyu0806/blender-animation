@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export default function PromoStage({ model, preview }) {
+export default function PromoStage({ model, preview, background = '#edf3fa', alt = '' }) {
   const host = useRef(null);
   const runtime = useRef(null);
   const [status, setStatus] = useState('loading');
@@ -19,7 +19,7 @@ export default function PromoStage({ model, preview }) {
     let clipDuration = 16;
     let visible = true;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#edf3fa');
+    scene.background = new THREE.Color(background);
     const clock = new THREE.Clock();
     const state = { playing: false, time: 0 };
     const disposeScene = (root) => root.traverse((object) => {
@@ -35,7 +35,7 @@ export default function PromoStage({ model, preview }) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.NoToneMapping;
-      renderer.domElement.setAttribute('aria-label', '商略AIの3Dアニメーション');
+      renderer.domElement.setAttribute('aria-label', `${alt}の3Dアニメーション`);
       renderer.domElement.setAttribute('role', 'img');
       host.current.appendChild(renderer.domElement);
       function resize() {
@@ -120,10 +120,10 @@ export default function PromoStage({ model, preview }) {
       renderer?.dispose();
       renderer?.domElement.remove();
     };
-  }, [model]);
+  }, [model, background, alt]);
   const ready = status === 'ready';
   return <div>
-    <div className="promo-scene"><div ref={host} className="promo-canvas" />{!ready && <img src={preview} alt="青いワンピースの女の子と商略AIの紹介" />}{!ready && <p className="promo-scene-status" role="status">{status === 'loading' ? '3Dアニメーションを読み込み中…' : 'この環境では3D表示を利用できません。ムービーをご覧ください。'}</p>}</div>
+    <div className="promo-scene"><div ref={host} className="promo-canvas" />{!ready && <img src={preview} alt={alt} />}{!ready && <p className="promo-scene-status" role="status">{status === 'loading' ? '3Dアニメーションを読み込み中…' : 'この環境では3D表示を利用できません。ムービーをご覧ください。'}</p>}</div>
     <div className="promo-scene-controls"><button type="button" disabled={!ready} onClick={() => runtime.current?.play(!playing)} aria-pressed={playing}>{playing ? '一時停止' : '再生'}</button><button type="button" disabled={!ready} onClick={() => { runtime.current?.seek(0); runtime.current?.play(false); }}>最初に戻す</button><label>再生位置<input type="range" min="0" max={duration} step="any" value={position} disabled={!ready} onChange={(event) => runtime.current?.seek(Number(event.target.value))} aria-valuetext={`${position.toFixed(1)}秒`} /></label><output aria-live="off">{position.toFixed(1)} / {duration.toFixed(1)}秒</output></div>
   </div>;
 }
