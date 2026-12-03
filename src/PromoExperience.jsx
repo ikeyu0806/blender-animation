@@ -22,7 +22,7 @@ export default function PromoExperience({ work }) {
   return <div className="promo-page">
     <header className="promo-header"><a href={asset('/')}>← 映像作品一覧</a><span>BLENDER FILM CATALOG</span><span>{work.number} / {film.label}</span></header>
     <main className="promo-main">
-      <div className="promo-heading"><div><p>SHORYAKU AI · BRAND FILM</p><h1>{film.heading}</h1></div><span>{work.duration} / 1920 × 1080 / 24fps</span></div>
+      <div className="promo-heading"><div><p>{film.eyebrow}</p><h1>{film.heading}</h1></div><span>{work.duration} / 1920 × 1080 / 24fps</span></div>
       <div className="promo-switch" role="group" aria-label="表示形式">
         <button type="button" aria-pressed={mode === 'movie'} onClick={() => changeMode('movie')}>ムービー</button>
         <button type="button" aria-pressed={mode === 'scene'} onClick={() => changeMode('scene')}>3Dアニメーション</button>
@@ -36,8 +36,8 @@ export default function PromoExperience({ work }) {
         <div className="promo-player-note"><span>音声なし</span><a href={asset(work.video)} download>MP4をダウンロード ↓</a></div>
       </> : <Suspense fallback={<p role="status">3Dアニメーションを準備しています…</p>}><PromoStage model={asset(work.model)} preview={asset(work.preview)} background={film.sceneBackground} alt={film.sceneAlt} /></Suspense>}
       <section className="promo-info" id="promo-description">
-        <div><p className="promo-kicker">{film.kicker}</p><h2>{film.headline[0]}<br />{film.headline[1]}</h2></div>
-        <div>{film.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="promo-brand-link" href="https://shoryaku.net/" target="_blank" rel="noreferrer">商略AIのサイトへ ↗</a></div>
+        <div><p className="promo-kicker">{film.kicker}</p><h2>{film.headline.filter(Boolean).map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h2></div>
+        <div>{film.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{film.link && <a className="promo-brand-link" href={film.link.href} target="_blank" rel="noreferrer">{film.link.label} ↗</a>}</div>
       </section>
       <details className="promo-transcript"><summary>映像の内容と制作クレジット</summary><ol>{film.transcript.map((line) => <li key={line}>{line}</li>)}</ol><p>{film.scene}</p><p>{film.credits}</p><p>{film.sceneNote}</p><a href={asset(`/media/${work.id}-credits.txt`)}>素材と制作記録</a></details>
     </main>

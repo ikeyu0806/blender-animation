@@ -11,10 +11,10 @@ function Mark() {
 
 function Catalog() {
   return <div className="site-shell catalog-page">
-    <header className="site-header"><a className="brand" href={asset('/')} aria-label="Blender映像作品集のトップへ"><Mark /><span>BLENDER<small>FILM CATALOG</small></span></a><nav aria-label="メインナビゲーション"><a href="#collection">作品一覧 ↗</a></nav><span className="header-edition">{String(works.length).padStart(2, '0')} FILM</span></header>
+    <header className="site-header"><a className="brand" href={asset('/')} aria-label="Blender映像作品集のトップへ"><Mark /><span>BLENDER<small>FILM CATALOG</small></span></a><nav aria-label="メインナビゲーション"><a href="#collection">作品一覧 ↗</a></nav><span className="header-edition">{String(works.length).padStart(2, '0')} {works.length === 1 ? 'FILM' : 'FILMS'}</span></header>
     <main>
       <section className="catalog-hero" aria-labelledby="hero-title">
-        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> BLENDER / BRAND FILM</div><h1 id="hero-title">Blender<br /><em>映像作品集</em></h1><p>Blenderで制作した短いCMや映像作品を<br />ブラウザで鑑賞できます。</p><a className="text-link" href={asset(featured.path)}>商略AIのCMを見る <span className="arrow" aria-hidden="true">→</span></a></div>
+        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> BLENDER / BRAND FILM</div><h1 id="hero-title">Blender<br /><em>映像作品集</em></h1><p>Blenderで制作した短いCMや映像作品を<br />ブラウザで鑑賞できます。</p><a className="text-link" href={asset(featured.path)}>{featured.title}を見る <span className="arrow" aria-hidden="true">→</span></a></div>
         <div className="hero-art"><div className="hero-halo" /><img src={asset(featured.preview)} alt={featured.alt} /><div className="hero-art-note"><span>{featured.number} / {featured.title}</span><span>{featured.duration} · 音声なし</span></div></div>
         <div className="hero-vertical" aria-hidden="true">映像作品 <span>↓</span></div>
       </section>
